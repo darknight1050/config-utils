@@ -1,7 +1,7 @@
 name: Build
 
 env:
-  module_id: config-utils_test
+  module_id: config-utils
 
 on:
   workflow_dispatch:
@@ -15,26 +15,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
       name: Checkout
       with:
         submodules: true
         lfs: true
 
-    - uses: seanmiddleditch/gha-setup-ninja@v3
-
-    - name: Create ndkpath.txt
-      run: |
-        echo "$ANDROID_NDK_LATEST_HOME" > ${GITHUB_WORKSPACE}/ndkpath.txt
-        cat ${GITHUB_WORKSPACE}/ndkpath.txt
-
     - name: QPM Action
-      uses: Fernthedev/qpm-action@v1
-      with:
-        workflow_token: ${{ secrets.GITHUB_TOKEN }}
-
-        restore: true
-        cache: true
+      uses: Fernthedev/qpm-action@v2
 
     - name: List Post Restore
       run: |
@@ -46,7 +34,7 @@ jobs:
     - name: Build
       run: |
         cd ${GITHUB_WORKSPACE}
-        qpm s build
+        qpm2 s build
 
     - name: Get Library Name
       id: libname
@@ -57,14 +45,14 @@ jobs:
         echo NAME="${files[0]}" >> $GITHUB_OUTPUT
 
     - name: Upload non-debug artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: ${{ steps.libname.outputs.NAME }}
         path: ./build/${{ steps.libname.outputs.NAME }}
         if-no-files-found: error
 
     - name: Upload debug artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: debug_${{ steps.libname.outputs.NAME }}
         path: ./build/debug/${{ steps.libname.outputs.NAME }}

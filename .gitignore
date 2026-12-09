@@ -16,6 +16,7 @@ mod.json
 build/
 *.zip
 *.qmod
+*.qpkg
 *.exe
 
 # Script outputs and artifacts
@@ -26,5 +27,5 @@ build/
 
 # Exceptions
 !CMakeLists.txt
-!qpm.json
-!qpm.shared.json
+!qpm2.json
+!qpm2.shared.json

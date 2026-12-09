@@ -1,0 +1,73 @@
+{
+  "configVersion": "2.0.0",
+  "id": "config-utils",
+  "version": "3.0.0",
+  "additionalData": {
+    "description": "",
+    "license": "GPL-3.0",
+    "url": "https://github.com/darknight1050/config-utils"
+  },
+  "workspace": {
+    "scripts": {
+      "build": [
+        "python ./extern/includes/mod-scripts/build.py -DREFLECT_CPP_C_ARRAYS_OR_INHERITANCE $0:?"
+      ],
+      "copy": [
+        "python ./extern/includes/mod-scripts/cpy.py $0:?"
+      ],
+      "dbg": [
+        "python ./extern/includes/mod-scripts/dbg.py $0:?"
+      ],
+      "log": [
+        "python ./extern/includes/mod-scripts/log.py $0:?"
+      ],
+      "restart": [
+        "python ./extern/includes/mod-scripts/restart.py $0:?"
+      ],
+      "local": [
+        "pwsh local.ps1"
+      ],
+      "test": [
+        "./cfgutilstest.exe"
+      ]
+    },
+    "ndk": "^30.0.16248370",
+    "toolchainOut": "toolchain.json",
+    "cmake": true
+  },
+  "dependencies": {
+    "beatsaber-hook": {
+      "versionRange": "^9.5.0",
+      "qmod": "required"
+    },
+    "paper2_scotland2": {
+      "versionRange": "^4.8.1",
+      "qmod": "required"
+    },
+    "reflectcpp": {
+      "versionRange": "^0.25.0",
+      "qmod": "required"
+    }
+  },
+  "devDependencies": {
+    "mod-scripts": {
+      "versionRange": "^1.0.4",
+      "qmod": "none"
+    },
+    "flamingo": {
+      "versionRange": "^1.3.3",
+      "qmod": "none"
+    },
+    "scotland2": {
+      "versionRange": "^0.1.9",
+      "qmod": "none"
+    }
+  },
+  "dependenciesDirectory": "extern",
+  "sharedDirectory": "shared",
+  "compileOptions": {
+    "cppFlags": [
+      "-DREFLECT_CPP_C_ARRAYS_OR_INHERITANCE"
+    ]
+  }
+}

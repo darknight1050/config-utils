@@ -1,6 +1,11 @@
 #pragma once
 
-#if __has_include("beatsaber-hook/shared/utils.hpp")
+#if __has_include("beatsaber-hook/utils.hpp")
+#include "beatsaber-hook/utils.hpp"
+#define CONFIG_UTILS_GET_PATH(i) get_config_path(i)
+#define CONFIG_UTILS_FIRST(v) v.front()
+#define CONFIG_UTILS_LAST(v) v.back()
+#elif __has_include("beatsaber-hook/shared/utils.hpp")
 #include "beatsaber-hook/shared/utils.hpp"
 #define CONFIG_UTILS_GET_PATH(i) get_config_path(i)
 #define CONFIG_UTILS_FIRST(v) v.front()
@@ -11,9 +16,9 @@
 #define CONFIG_UTILS_FIRST(v) v->First()
 #define CONFIG_UTILS_LAST(v) v->Last()
 #endif
-#include "paper2_scotland2/shared/logger.hpp"
-#include "reflectcpp/include/rfl.hpp"
-#include "reflectcpp/include/rfl/json.hpp"
+#include "paper2_scotland2/logger.hpp"
+#include "rfl.hpp"
+#include "rfl/json.hpp"
 
 #include <mutex>
 
@@ -275,8 +280,14 @@ inline bool operator==(UnityEngine::Vector4 const& lhs, UnityEngine::Vector4 con
 #pragma endregion
 
 #pragma region BSML_LITE
-#if __has_include("bsml/shared/BSML-Lite.hpp")
+#if __has_include("bsml/BSML-Lite.hpp")
+#include "bsml/BSML-Lite.hpp"
+#define CONFIG_UTILS_HAS_BSML_LITE 1
+#elif __has_include("bsml/shared/BSML-Lite.hpp")
 #include "bsml/shared/BSML-Lite.hpp"
+#define CONFIG_UTILS_HAS_BSML_LITE 1
+#endif
+#ifdef CONFIG_UTILS_HAS_BSML_LITE
 
 #include "UnityEngine/Color.hpp"
 #include "UnityEngine/UI/LayoutElement.hpp"
