@@ -37,7 +37,7 @@
   },
   "dependencies": {
     "beatsaber-hook": {
-      "versionRange": "^9.5.0",
+      "versionRange": "^9.5.1",
       "qmod": "required"
     },
     "paper2_scotland2": {
