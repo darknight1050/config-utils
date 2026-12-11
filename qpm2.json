@@ -45,7 +45,7 @@
       "qmod": "required"
     },
     "reflectcpp": {
-      "versionRange": "^0.25.0",
+      "versionRange": "^0.27.1",
       "qmod": "required"
     }
   },

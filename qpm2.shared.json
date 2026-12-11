@@ -39,12 +39,12 @@
       "cmake": true
     },
     "dependencies": {
-      "paper2_scotland2": {
-        "versionRange": "^4.8.1",
+      "reflectcpp": {
+        "versionRange": "^0.27.1",
         "qmod": "required"
       },
-      "reflectcpp": {
-        "versionRange": "^0.25.0",
+      "paper2_scotland2": {
+        "versionRange": "^4.8.1",
         "qmod": "required"
       },
       "beatsaber-hook": {
@@ -53,12 +53,12 @@
       }
     },
     "devDependencies": {
-      "mod-scripts": {
-        "versionRange": "^1.0.4",
-        "qmod": "none"
-      },
       "flamingo": {
         "versionRange": "^1.3.3",
+        "qmod": "none"
+      },
+      "mod-scripts": {
+        "versionRange": "^1.0.4",
         "qmod": "none"
       },
       "scotland2": {
@@ -75,36 +75,6 @@
     }
   },
   "restoredDependencies": {
-    "libil2cpp": {
-      "restoredVersion": "39.0.1",
-      "qpkgChecksum": "d842433f7b4674588bbb10cd269914390b2c2baa4d99e99d0cb2133e997305df",
-      "restoredBinaries": [],
-      "restoredEnv": {}
-    },
-    "flamingo": {
-      "restoredVersion": "1.3.3",
-      "qpkgChecksum": "0e0e706fd3130af5930d04a264289c05ad3dde14d8a75d63de8b7d3e31f02eac",
-      "restoredBinaries": [
-        "build/libflamingo.so"
-      ],
-      "restoredEnv": {}
-    },
-    "paper2_scotland2": {
-      "restoredVersion": "4.8.1",
-      "qpkgChecksum": "da6439e3f0f09384cdcf95ee5329ad990ae8d0f96b0e661b093231a955b21f75",
-      "restoredBinaries": [
-        "build/arm64-v8a/libpaper2_scotland2.so"
-      ],
-      "restoredEnv": {}
-    },
-    "reflectcpp": {
-      "restoredVersion": "0.25.0",
-      "qpkgChecksum": "4cedfcf8d89dcf0ddbf40969931d9e5c6cab1a00fccae9683c2fca94406d3ece",
-      "restoredBinaries": [
-        "build/libreflectcpp.so"
-      ],
-      "restoredEnv": {}
-    },
     "scotland2": {
       "restoredVersion": "0.1.10",
       "qpkgChecksum": "3588cd163e5cf7c6dd00e2a09d314fe0fd91f1224c47c27d79a5a7ba636804dd",
@@ -121,10 +91,40 @@
       ],
       "restoredEnv": {}
     },
+    "flamingo": {
+      "restoredVersion": "1.3.3",
+      "qpkgChecksum": "0e0e706fd3130af5930d04a264289c05ad3dde14d8a75d63de8b7d3e31f02eac",
+      "restoredBinaries": [
+        "build/libflamingo.so"
+      ],
+      "restoredEnv": {}
+    },
+    "reflectcpp": {
+      "restoredVersion": "0.27.1",
+      "qpkgChecksum": "57472f1f3248042b2fd6afdd7dbe19a59f22612fa5e2c6c3f09d053edb27665b",
+      "restoredBinaries": [
+        "build/libreflectcpp.so"
+      ],
+      "restoredEnv": {}
+    },
+    "libil2cpp": {
+      "restoredVersion": "39.0.1",
+      "qpkgChecksum": "d842433f7b4674588bbb10cd269914390b2c2baa4d99e99d0cb2133e997305df",
+      "restoredBinaries": [],
+      "restoredEnv": {}
+    },
     "mod-scripts": {
       "restoredVersion": "1.0.4",
       "qpkgChecksum": "aa6df48f2cdef33e615d2b778851c39ed37165bf230cae860b1ccbee57d799f4",
       "restoredBinaries": [],
+      "restoredEnv": {}
+    },
+    "paper2_scotland2": {
+      "restoredVersion": "4.8.1",
+      "qpkgChecksum": "da6439e3f0f09384cdcf95ee5329ad990ae8d0f96b0e661b093231a955b21f75",
+      "restoredBinaries": [
+        "build/arm64-v8a/libpaper2_scotland2.so"
+      ],
       "restoredEnv": {}
     },
     "fmt": {
