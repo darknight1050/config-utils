@@ -1,19 +1,9 @@
 #pragma once
 
-#if __has_include("beatsaber-hook/shared/utils.hpp")
-#include "beatsaber-hook/shared/utils.hpp"
-#define CONFIG_UTILS_GET_PATH(i) get_config_path(i)
-#define CONFIG_UTILS_FIRST(v) v.front()
-#define CONFIG_UTILS_LAST(v) v.back()
-#else
-#include "beatsaber-hook/shared/config/config-utils.hpp"
-#define CONFIG_UTILS_GET_PATH(i) Configuration::getConfigFilePath(i)
-#define CONFIG_UTILS_FIRST(v) v->First()
-#define CONFIG_UTILS_LAST(v) v->Last()
-#endif
-#include "paper2_scotland2/shared/logger.hpp"
-#include "reflectcpp/include/rfl.hpp"
-#include "reflectcpp/include/rfl/json.hpp"
+#include "beatsaber-hook/utils.hpp"
+#include "paper2_scotland2/logger.hpp"
+#include "rfl.hpp"
+#include "rfl/json.hpp"
 
 #include <mutex>
 
@@ -40,7 +30,7 @@ namespace ConfigUtils {
 
        public:
         static void Init(modloader::ModInfo const& info) {
-            __config_path = CONFIG_UTILS_GET_PATH(info);
+            __config_path = get_config_path(info);
             if (!fileexists(__config_path)) {
                 ConfigUtils::Logger.info("Config for {} {} does not exist at {}", info.id, info.version, __config_path);
                 Save();
@@ -161,36 +151,8 @@ namespace ConfigUtils {
     };
 }
 
-// Equality for rfl types - Generic and Object can be removed in the next reflectcpp update
+// Equality for rfl::Variant (rfl::Generic and rfl::Object provide operator== in reflectcpp >= 0.26)
 namespace rfl {
-    template <class T>
-    bool operator==(Object<T> const& lhs, Object<T> const& rhs) {
-        auto li = lhs.begin();
-        auto ri = rhs.begin();
-        while (li != lhs.end() && ri != rhs.end()) {
-            if (*li != *ri)
-                return false;
-            li++;
-            ri++;
-        }
-        return true;
-    }
-
-    inline bool operator==(Generic const& lhs, Generic const& rhs) {
-        if (lhs.get().index() != rhs.get().index())
-            return false;
-        return std::visit(
-            [&](auto const& val) -> bool {
-                using T = std::remove_cvref_t<decltype(val)>;
-                if constexpr (std::is_same_v<T, std::nullopt_t>)
-                    return true;
-                else
-                    return val == std::get<T>(rhs.get());
-            },
-            lhs.get()
-        );
-    }
-
     template <class... Vs>
     bool operator==(Variant<Vs...> const& lhs, Variant<Vs...> const& rhs) {
         if (lhs.index() != rhs.index())
@@ -275,8 +237,8 @@ inline bool operator==(UnityEngine::Vector4 const& lhs, UnityEngine::Vector4 con
 #pragma endregion
 
 #pragma region BSML_LITE
-#if __has_include("bsml/shared/BSML-Lite.hpp")
-#include "bsml/shared/BSML-Lite.hpp"
+#if __has_include("bsml/BSML-Lite.hpp")
+#include "bsml/BSML-Lite.hpp"
 
 #include "UnityEngine/Color.hpp"
 #include "UnityEngine/UI/LayoutElement.hpp"
@@ -305,8 +267,8 @@ AddConfigValueModifierButton(BSML::Lite::TransformWrapper const& parent, ConfigU
 inline void SetButtons(BSML::IncrementSetting* increment) {
     auto child = increment->get_gameObject()->get_transform()->GetChild(1);
     auto buttons = child->GetComponentsInChildren<UnityEngine::UI::Button*>();
-    auto decButton = CONFIG_UTILS_FIRST(buttons);
-    auto incButton = CONFIG_UTILS_LAST(buttons);
+    auto decButton = buttons.front();
+    auto incButton = buttons.back();
     increment->onChange = [oldFunc = std::move(increment->onChange), increment, decButton, incButton](float value) {
         oldFunc(value);
         decButton->set_interactable(value > increment->minValue);

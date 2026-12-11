@@ -17,6 +17,6 @@ $rfl = "./local/reflectcpp"
 
 g++ -std=c++23 -o cfgutilstest.exe -fconcepts-diagnostics-depth=2 `
     -DFMT_HEADER_ONLY -DREFLECT_CPP_C_ARRAYS_OR_INHERITANCE `
-    -I"$fmt" -I"$upper" -I"$rfl/include" -Iinclude -Ishared -Ilocal `
+    -I"$fmt" -I"$upper" -I"$rfl/include" -I"$rfl/include/rfl/thirdparty" -Iinclude -Ishared -Ilocal `
     "$rfl/src/reflectcpp.cpp" "$rfl/src/reflectcpp_json.cpp" "$rfl/src/yyjson.c" `
     ./local/test.cpp
