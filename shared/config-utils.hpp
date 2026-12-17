@@ -239,6 +239,8 @@ inline bool operator==(UnityEngine::Vector4 const& lhs, UnityEngine::Vector4 con
 #pragma region BSML_LITE
 #if __has_include("bsml/BSML-Lite.hpp")
 #include "bsml/BSML-Lite.hpp"
+#include <span>
+#include <utility>
 
 #include "UnityEngine/Color.hpp"
 #include "UnityEngine/UI/LayoutElement.hpp"
@@ -264,18 +266,9 @@ AddConfigValueModifierButton(BSML::Lite::TransformWrapper const& parent, ConfigU
     return object;
 }
 
+// BSML updates both buttons on every value change and respects the setting's interactable state.
 inline void SetButtons(BSML::IncrementSetting* increment) {
-    auto child = increment->get_gameObject()->get_transform()->GetChild(1);
-    auto buttons = child->GetComponentsInChildren<UnityEngine::UI::Button*>();
-    auto decButton = buttons.front();
-    auto incButton = buttons.back();
-    increment->onChange = [oldFunc = std::move(increment->onChange), increment, decButton, incButton](float value) {
-        oldFunc(value);
-        decButton->set_interactable(value > increment->minValue);
-        incButton->set_interactable(value < increment->maxValue);
-    };
-    decButton->set_interactable(increment->currentValue > increment->minValue);
-    incButton->set_interactable(increment->currentValue < increment->maxValue);
+    increment->UpdateState();
 }
 
 inline BSML::IncrementSetting*
@@ -285,7 +278,6 @@ AddConfigValueIncrementInt(BSML::Lite::TransformWrapper const& parent, ConfigUti
             configValue.SetValue((int) value);
         }
     );
-    SetButtons(object);
     if (!configValue.GetHoverHint().empty())
         BSML::Lite::AddHoverHint(object, configValue.GetHoverHint());
     return object;
@@ -299,7 +291,6 @@ inline BSML::IncrementSetting* AddConfigValueIncrementFloat(
             configValue.SetValue(value);
         }
     );
-    SetButtons(object);
     if (!configValue.GetHoverHint().empty())
         BSML::Lite::AddHoverHint(object, configValue.GetHoverHint());
     return object;
@@ -313,22 +304,22 @@ inline BSML::IncrementSetting* AddConfigValueIncrementDouble(
             configValue.SetValue(value);
         }
     );
-    SetButtons(object);
     if (!configValue.GetHoverHint().empty())
         BSML::Lite::AddHoverHint(object, configValue.GetHoverHint());
     return object;
 }
 
 inline BSML::IncrementSetting* AddConfigValueIncrementEnum(
-    BSML::Lite::TransformWrapper const& parent, ConfigUtils::ValueOf<int> auto& configValue, std::vector<std::string> const enumStrings
+    BSML::Lite::TransformWrapper const& parent, ConfigUtils::ValueOf<int> auto& configValue, std::vector<std::string> enumStrings
 ) {
-    auto object = BSML::Lite::CreateIncrementSetting(parent, configValue.GetName(), 0, 1, configValue.GetValue(), 0, enumStrings.size() - 1);
-    object->onChange = [&configValue, object, enumStrings](float value) {
-        configValue.SetValue((int) value);
-        object->text->set_text(enumStrings.at(value));
+    auto maxIndex = enumStrings.empty() ? 0 : enumStrings.size() - 1;
+    auto object = BSML::Lite::CreateIncrementSetting(parent, configValue.GetName(), 0, 1, configValue.GetValue(), 0, maxIndex, [&configValue](float value) {
+        configValue.SetValue(static_cast<int>(value));
+    });
+    object->formatter = [labels = std::move(enumStrings)](float value) -> StringW {
+        return labels.empty() ? StringW("") : StringW(labels.at(static_cast<size_t>(value)));
     };
-    object->text->set_text(enumStrings.at(object->currentValue));
-    SetButtons(object);
+    object->UpdateState();
     if (!configValue.GetHoverHint().empty())
         BSML::Lite::AddHoverHint(object, configValue.GetHoverHint());
     return object;
@@ -341,6 +332,8 @@ AddConfigValueSlider(BSML::Lite::TransformWrapper const& parent, C& configValue,
     auto object = BSML::Lite::CreateSliderSetting(
         parent, configValue.GetName(), increment, configValue.GetValue(), min, max, [&configValue](float value) { configValue.SetValue(value); }
     );
+    object->digits = decimals;
+    object->slider->UpdateVisuals();
     object->get_transform().template cast<UnityEngine::RectTransform>()->set_sizeDelta({0, 8});
     if (!configValue.GetHoverHint().empty())
         BSML::Lite::AddHoverHint(object, configValue.GetHoverHint());
@@ -372,7 +365,7 @@ AddConfigValueInputString(BSML::Lite::TransformWrapper const& parent, ConfigUtil
 }
 
 inline BSML::DropdownListSetting* AddConfigValueDropdownString(
-    BSML::Lite::TransformWrapper const& parent, ConfigUtils::ValueOf<std::string> auto& configValue, std::span<std::string_view> const dropdownStrings
+    BSML::Lite::TransformWrapper const& parent, ConfigUtils::ValueOf<std::string> auto& configValue, std::span<const std::string_view> dropdownStrings
 ) {
     int currentIndex = 0;
     std::string_view currentValue = "";
@@ -394,7 +387,7 @@ inline BSML::DropdownListSetting* AddConfigValueDropdownString(
 }
 
 inline BSML::DropdownListSetting* AddConfigValueDropdownEnum(
-    BSML::Lite::TransformWrapper const& parent, ConfigUtils::ValueOf<int> auto& configValue, std::span<std::string_view> const dropdownStrings
+    BSML::Lite::TransformWrapper const& parent, ConfigUtils::ValueOf<int> auto& configValue, std::span<const std::string_view> dropdownStrings
 ) {
     int value = configValue.GetValue();
     std::string_view stringValue = value < dropdownStrings.size() ? dropdownStrings[value] : "";
@@ -444,7 +437,6 @@ AddConfigValueIncrementVector2(BSML::Lite::TransformWrapper const& parent, C& co
             configValue.SetValue(newValue);
         }
     );
-    SetButtons(object1);
     if (!configValue.GetHoverHint().empty())
         BSML::Lite::AddHoverHint(object1, configValue.GetHoverHint());
     auto object2 = BSML::Lite::CreateIncrementSetting(
@@ -454,7 +446,6 @@ AddConfigValueIncrementVector2(BSML::Lite::TransformWrapper const& parent, C& co
             configValue.SetValue(newValue);
         }
     );
-    SetButtons(object2);
     if (!configValue.GetHoverHint().empty())
         BSML::Lite::AddHoverHint(object2, configValue.GetHoverHint());
     return {object1, object2};
@@ -472,7 +463,6 @@ AddConfigValueIncrementVector3(BSML::Lite::TransformWrapper const& parent, C& co
             configValue.SetValue(newValue);
         }
     );
-    SetButtons(object);
     if (!configValue.GetHoverHint().empty())
         BSML::Lite::AddHoverHint(object, configValue.GetHoverHint());
     return {objects[0], objects[1], object};
@@ -489,7 +479,6 @@ inline std::array<::BSML::IncrementSetting*, 4> AddConfigValueIncrementVector4(
             configValue.SetValue(newValue);
         }
     );
-    SetButtons(object);
     if (!configValue.GetHoverHint().empty())
         BSML::Lite::AddHoverHint(object, configValue.GetHoverHint());
     return {objects[0], objects[1], objects[2], object};
