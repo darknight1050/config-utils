@@ -48,7 +48,7 @@
         "qmod": "required"
       },
       "beatsaber-hook": {
-        "versionRange": "^9.5.1",
+        "versionRange": "^10.0.0",
         "qmod": "required"
       }
     },
@@ -84,8 +84,8 @@
       "restoredEnv": {}
     },
     "beatsaber-hook": {
-      "restoredVersion": "9.5.1",
-      "qpkgChecksum": "be1ed0df96b82d0e9a3dd406a2db71ffc4e948dccfc5336845f784b465efd0b1",
+      "restoredVersion": "10.0.0",
+      "qpkgChecksum": "8044cb3c1bac4959443e696d618f9974a2e42aecc4f5d663ec4c275b2d69b532",
       "restoredBinaries": [
         "build/libbeatsaber-hook.so"
       ],
