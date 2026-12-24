@@ -1,7 +1,7 @@
 {
   "configVersion": "2.0.0",
   "id": "config-utils",
-  "version": "3.0.0",
+  "version": "3.2.1",
   "additionalData": {
     "description": "",
     "license": "GPL-3.0",
@@ -37,11 +37,11 @@
   },
   "dependencies": {
     "beatsaber-hook": {
-      "versionRange": "^10.0.0",
+      "versionRange": "^10.1.0",
       "qmod": "required"
     },
     "paper2_scotland2": {
-      "versionRange": "^4.8.1",
+      "versionRange": "^4.9.0",
       "qmod": "required"
     },
     "reflectcpp": {
@@ -55,11 +55,11 @@
       "qmod": "none"
     },
     "flamingo": {
-      "versionRange": "^1.3.3",
+      "versionRange": "^1.3.4",
       "qmod": "none"
     },
     "scotland2": {
-      "versionRange": "^0.1.10",
+      "versionRange": "^0.2.0",
       "qmod": "none"
     }
   },
