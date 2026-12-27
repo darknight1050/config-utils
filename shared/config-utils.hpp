@@ -245,6 +245,7 @@ inline bool operator==(UnityEngine::Vector4 const& lhs, UnityEngine::Vector4 con
 #pragma region BSML_LITE
 #if __has_include("bsml/BSML-Lite.hpp")
 #include "bsml/BSML-Lite.hpp"
+
 #include <span>
 #include <utility>
 
@@ -319,9 +320,10 @@ inline BSML::IncrementSetting* AddConfigValueIncrementEnum(
     BSML::Lite::TransformWrapper const& parent, ConfigUtils::ValueOf<int> auto& configValue, std::vector<std::string> enumStrings
 ) {
     auto maxIndex = enumStrings.empty() ? 0 : enumStrings.size() - 1;
-    auto object = BSML::Lite::CreateIncrementSetting(parent, configValue.GetName(), 0, 1, configValue.GetValue(), 0, maxIndex, [&configValue](float value) {
-        configValue.SetValue(static_cast<int>(value));
-    });
+    auto object =
+        BSML::Lite::CreateIncrementSetting(parent, configValue.GetName(), 0, 1, configValue.GetValue(), 0, maxIndex, [&configValue](float value) {
+            configValue.SetValue(static_cast<int>(value));
+        });
     object->formatter = [labels = std::move(enumStrings)](float value) -> StringW {
         return labels.empty() ? StringW("") : StringW(labels.at(static_cast<size_t>(value)));
     };
@@ -371,7 +373,7 @@ AddConfigValueInputString(BSML::Lite::TransformWrapper const& parent, ConfigUtil
 }
 
 inline BSML::DropdownListSetting* AddConfigValueDropdownString(
-    BSML::Lite::TransformWrapper const& parent, ConfigUtils::ValueOf<std::string> auto& configValue, std::span<const std::string_view> dropdownStrings
+    BSML::Lite::TransformWrapper const& parent, ConfigUtils::ValueOf<std::string> auto& configValue, std::span<std::string_view const> dropdownStrings
 ) {
     int currentIndex = 0;
     std::string_view currentValue = "";
@@ -393,7 +395,7 @@ inline BSML::DropdownListSetting* AddConfigValueDropdownString(
 }
 
 inline BSML::DropdownListSetting* AddConfigValueDropdownEnum(
-    BSML::Lite::TransformWrapper const& parent, ConfigUtils::ValueOf<int> auto& configValue, std::span<const std::string_view> dropdownStrings
+    BSML::Lite::TransformWrapper const& parent, ConfigUtils::ValueOf<int> auto& configValue, std::span<std::string_view const> dropdownStrings
 ) {
     int value = configValue.GetValue();
     std::string_view stringValue = value < dropdownStrings.size() ? dropdownStrings[value] : "";
