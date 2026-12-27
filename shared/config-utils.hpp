@@ -20,51 +20,8 @@
 namespace ConfigUtils {
     static constexpr auto Logger = Paper::ConstLoggerContext("config-utils");
 
-    struct RenameProcessor;
-
     template <typename T>
-    struct Parent {
-       private:
-        static inline std::string __config_path = "";
-        static inline T* __self_instance = nullptr;
-
-       public:
-        static void Init(modloader::ModInfo const& info) {
-            __config_path = get_config_path(info);
-            if (!fileexists(__config_path)) {
-                ConfigUtils::Logger.info("Config for {} {} does not exist at {}", info.id, info.version, __config_path);
-                Save();
-                return;
-            }
-            auto result = rfl::json::read<T, rfl::DefaultIfMissing, RenameProcessor>(readfile(__config_path));
-            if (!result) {
-                ConfigUtils::Logger.error("Error reading config: {} (from {})", result.error().what(), __config_path);
-            } else {
-                rfl::to_view(*result).apply([]<typename F>(F const& field) {
-                    rfl::to_view(GetInstance()).template get<F>()->value = std::move(field.value()->value);
-                });
-            }
-            Save();
-        }
-        static inline T& GetInstance() {
-            if (__self_instance == nullptr)
-                __self_instance = new T();
-            return *__self_instance;
-        }
-        static void Save() {
-            if (__config_path.empty()) {
-                ConfigUtils::Logger.error("Config was not initialized!");
-                return;
-            }
-            try {
-                std::string json = rfl::json::write<RenameProcessor>(GetInstance());
-                writefile(__config_path, json);
-            } catch (std::exception const& err) {
-                ConfigUtils::Logger.error("Error saving config: {} (to {})", err.what(), __config_path);
-            }
-        }
-        using ConfigType = T;
-    };
+    struct Parent;
 
     template <
         typename T,
@@ -148,6 +105,55 @@ namespace ConfigUtils {
                 return tuple;
             }
         }
+    };
+
+    template <typename T>
+    struct Parent {
+       private:
+        static inline std::string __config_path = "";
+        static inline T* __self_instance = nullptr;
+
+       public:
+        static void Init(modloader::ModInfo const& info) {
+            __config_path = get_config_path(info);
+            if (!fileexists(__config_path)) {
+                ConfigUtils::Logger.info("Config for {} {} does not exist at {}", info.id, info.version, __config_path);
+                Save();
+                return;
+            }
+            auto result = rfl::json::read<T, rfl::DefaultIfMissing, RenameProcessor>(readfile(__config_path));
+            if (!result) {
+                ConfigUtils::Logger.error("Error reading config: {} (from {})", result.error().what(), __config_path);
+            } else {
+                rfl::to_view(*result).apply([]<typename F>(F const& field) {
+                    auto& ref = rfl::to_view(GetInstance()).template get<F>();
+                    if constexpr (IsValue<decltype(ref)>) {
+                        ref->value = std::move(field.value()->value);
+                    } else {
+                        *ref = std::move(*field.value());
+                    }
+                });
+            }
+            Save();
+        }
+        static inline T& GetInstance() {
+            if (__self_instance == nullptr)
+                __self_instance = new T();
+            return *__self_instance;
+        }
+        static void Save() {
+            if (__config_path.empty()) {
+                ConfigUtils::Logger.error("Config was not initialized!");
+                return;
+            }
+            try {
+                std::string json = rfl::json::write<RenameProcessor>(GetInstance());
+                writefile(__config_path, json);
+            } catch (std::exception const& err) {
+                ConfigUtils::Logger.error("Error saving config: {} (to {})", err.what(), __config_path);
+            }
+        }
+        using ConfigType = T;
     };
 }
 

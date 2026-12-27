@@ -3,7 +3,7 @@
   "config": {
     "configVersion": "2.0.0",
     "id": "config-utils",
-    "version": "3.2.1",
+    "version": "3.2.2",
     "additionalData": {
       "description": "",
       "author": "",
@@ -53,16 +53,16 @@
       }
     },
     "devDependencies": {
+      "flamingo": {
+        "versionRange": "^1.3.4",
+        "qmod": "none"
+      },
       "mod-scripts": {
         "versionRange": "^1.0.4",
         "qmod": "none"
       },
       "scotland2": {
         "versionRange": "^0.2.0",
-        "qmod": "none"
-      },
-      "flamingo": {
-        "versionRange": "^1.3.4",
         "qmod": "none"
       }
     },
@@ -75,12 +75,38 @@
     }
   },
   "restoredDependencies": {
+    "beatsaber-hook": {
+      "restoredVersion": "10.1.0",
+      "qpkgChecksum": "cbd28dda50ad6eee2eb8efdb7e403e03cef36c911841bffbee158b88abb021e2",
+      "restoredBinaries": [
+        "build/libbeatsaber-hook.so"
+      ],
+      "restoredEnv": {}
+    },
     "flamingo": {
       "restoredVersion": "1.3.4",
       "qpkgChecksum": "a80da814f2312fa9d92ee012adeaee0ef028dc6aba15abbe9553be5982d8b51b",
       "restoredBinaries": [
         "build/libflamingo.so"
       ],
+      "restoredEnv": {}
+    },
+    "fmt": {
+      "restoredVersion": "12.2.1",
+      "qpkgChecksum": "918012cba1ed2c388ffab91a7bf66e101d0afea8581f0aad9d971097f4217e7d",
+      "restoredBinaries": [],
+      "restoredEnv": {}
+    },
+    "libil2cpp": {
+      "restoredVersion": "39.0.1",
+      "qpkgChecksum": "d842433f7b4674588bbb10cd269914390b2c2baa4d99e99d0cb2133e997305df",
+      "restoredBinaries": [],
+      "restoredEnv": {}
+    },
+    "mod-scripts": {
+      "restoredVersion": "1.1.0",
+      "qpkgChecksum": "123c20b38ea0b91c6edd8d41add2dccd3a4c3ef9683acd6fabd19b53be6fb525",
+      "restoredBinaries": [],
       "restoredEnv": {}
     },
     "paper2_scotland2": {
@@ -91,11 +117,11 @@
       ],
       "restoredEnv": {}
     },
-    "beatsaber-hook": {
-      "restoredVersion": "10.1.0",
-      "qpkgChecksum": "cbd28dda50ad6eee2eb8efdb7e403e03cef36c911841bffbee158b88abb021e2",
+    "reflectcpp": {
+      "restoredVersion": "0.27.1",
+      "qpkgChecksum": "57472f1f3248042b2fd6afdd7dbe19a59f22612fa5e2c6c3f09d053edb27665b",
       "restoredBinaries": [
-        "build/libbeatsaber-hook.so"
+        "build/libreflectcpp.so"
       ],
       "restoredEnv": {}
     },
@@ -105,32 +131,6 @@
       "restoredBinaries": [
         "build/libsl2.so"
       ],
-      "restoredEnv": {}
-    },
-    "mod-scripts": {
-      "restoredVersion": "1.1.0",
-      "qpkgChecksum": "123c20b38ea0b91c6edd8d41add2dccd3a4c3ef9683acd6fabd19b53be6fb525",
-      "restoredBinaries": [],
-      "restoredEnv": {}
-    },
-    "libil2cpp": {
-      "restoredVersion": "39.0.1",
-      "qpkgChecksum": "d842433f7b4674588bbb10cd269914390b2c2baa4d99e99d0cb2133e997305df",
-      "restoredBinaries": [],
-      "restoredEnv": {}
-    },
-    "reflectcpp": {
-      "restoredVersion": "0.27.1",
-      "qpkgChecksum": "57472f1f3248042b2fd6afdd7dbe19a59f22612fa5e2c6c3f09d053edb27665b",
-      "restoredBinaries": [
-        "build/libreflectcpp.so"
-      ],
-      "restoredEnv": {}
-    },
-    "fmt": {
-      "restoredVersion": "12.2.1",
-      "qpkgChecksum": "918012cba1ed2c388ffab91a7bf66e101d0afea8581f0aad9d971097f4217e7d",
-      "restoredBinaries": [],
       "restoredEnv": {}
     }
   },
